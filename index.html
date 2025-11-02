@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技产品展示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #ffffff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 更低调的科技感背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(90, 80, 150, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(110, 90, 170, 0.06) 0%, transparent 40%),
+                linear-gradient(180deg, #0c0c10 0%, #0a0a12 50%, #08080e 100%);
+            z-index: -2;
+        }
+
+        /* 更细的网格线 */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(100, 90, 160, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 90, 160, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1;
+        }
+
+        /* 主容器 */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* 头像区域 */
+        .avatar-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .avatar-container {
+            display: inline-block;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        /* 圆形头像 - 移除旋转效果 */
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(120, 110, 180, 0.4);
+            box-shadow: 
+                0 0 20px rgba(120, 110, 180, 0.2),
+                inset 0 0 15px rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar:hover {
+            transform: scale(1.03);
+            box-shadow: 
+                0 0 30px rgba(120, 110, 180, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* 名称文字 */
+        .name {
+            font-size: 28px;
+            font-weight: 300;
+            margin-top: 20px;
+            color: #d0d0e0;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(180, 170, 220, 0.3);
+        }
+
+        /* 单个产品介绍区域 */
+        .product-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #b0a8d0;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(120, 110, 180, 0.2);
+            border-radius: 12px;
+            padding: 40px;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(120, 110, 180, 0.1);
+            border-color: rgba(120, 110, 180, 0.4);
+        }
+
+        .product-icon {
+            font-size: 56px;
+            margin-bottom: 25px;
+            display: block;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .product-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #c0b8e0;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .product-description {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #d0d0d0;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .avatar {
+                width: 150px;
+                height: 150px;
+            }
+
+            .name {
+                font-size: 24px;
+            }
+
+            .product-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头像区域 -->
+        <div class="avatar-section">
+            <div class="avatar-container">
+                <img src="image_1762079712344.jpg" alt="头像" class="avatar" id="avatar">
+            </div>
+            <h1 class="name" id="userName">清尘容器</h1>
+        </div>
+
+        <!-- 单个产品介绍区域 -->
+        <div class="product-section">
+            <h2 class="section-title">核心产品</h2>
+            <div class="product-card">
+                <div class="product-icon">清尘🔮容器</div>
+                <h3 class="product-title"></h3>
+                <p class="product-description">
+                    一一一一发布公告一一一一
+                    ✉️清尘公益容器1.0已上传网盘
+                    ❤️更换全新防封
+                    ❤️全新纯C写法裸奔数据过TX检测 
+                    ❤️采用独家hook防封
+                    ❤️蓝光高清绘制不掉帧不卡屏 
+                    ❤️稳定裸奔连打无压力！（体质不好的请搭配端口使用）
+
+                    🔗通用卡密👉：目前公益不收费不反馈就收费
+                    
+                    
+                    💎登录不上的就换一张，都登不上的就试试，把WiFi换成数据网络，把数据换成WiFi网络就可以了
+
+                    ✅下载链接可以直接打开[或者复制去浏览器打开]
+                    https://www.lanzouy.com/b0nyannpe
+
+                    免费拿钱😀😀😀😀😀
+                    直播代理作品代理等等等
+                    ✅教程: 必须有原版和平精英在更新完之后在登陆页面左下角扫码登陆
+                    📱QQ:直接截屏二维码扫码登陆
+                    📱微信:用另一个设备扫码
+                    ✅支持数据号和直登号
+                    😀反馈/合作 @QingChen888666
+                    😇🙃😉@QCGWJNB
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载效果
+        window.addEventListener('load', function() {
+            const avatar = document.getElementById('avatar');
+            const card = document.querySelector('.product-card');
+            
+            // 初始状态
+            avatar.style.opacity = '0';
+            avatar.style.transform = 'scale(0.8)';
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            
+            // 头像淡入
+            setTimeout(()=>{
+                化身.风格.过渡='所有0.8s缓解';
+                化身.风格.不透明度='1';
+                化身.风格.改变='比例(1)';
+            }, 200);
+            
+            // 产品卡片淡入
+            setTimeout(()=>{
+                卡片.风格.过渡='所有0.8s缓解0.3s';
+                卡片.风格.不透明度='1';
+                卡片.风格.改变='translateY(0)';
+            }, 500);
+        });
+
+        // 添加微妙的鼠标移动效果
+        文件.addEventListener('鼠标移动', 功能(e) {
+            Const化身=文件.getElementById('阿凡达');
+            Constrect=化身.getBoundingClientRect();
+            ConstcenterX=rect.左+rect.宽度/2;
+            Const中心=rect.顶端+rect.高度/2;
+            ConstdeltaX=(e.ClientX - centerX)/80;
+            ConstdeltaY=(e.客户 - 中心)/80;
+            
+            化身.风格.改变='翻译(;
+        });
+
+        // 鼠标离开时重置
+        文件.addEventListener('鼠标左键', 功能() {
+            Const化身=文件.getElementById('阿凡达');
+            化身.风格.改变='翻译(0，0)';
+        });
+<</
+<</
+<</
